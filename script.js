@@ -143,3 +143,77 @@ document.querySelector("#checkout-button").addEventListener("click", () => {
 document.querySelector("#year").textContent = new Date().getFullYear();
 renderProducts();
 updateCart();
+
+```javascript
+// ===== LOGIN FEATURE =====
+
+const loginToggle = document.querySelector("#login-toggle");
+const loginOverlay = document.querySelector("#login-overlay");
+const loginClose = document.querySelector("#login-close");
+const loginForm = document.querySelector("#login-form");
+const loginMessage = document.querySelector("#login-message");
+
+let loggedInEmail = localStorage.getItem("shopeasy-user");
+
+function updateLoginButton() {
+  loginToggle.textContent = loggedInEmail ? "Logout" : "Login";
+}
+
+function openLogin() {
+  loginOverlay.classList.add("open");
+}
+
+function closeLogin() {
+  loginOverlay.classList.remove("open");
+}
+
+loginToggle.addEventListener("click", () => {
+  if (loggedInEmail) {
+    localStorage.removeItem("shopeasy-user");
+    loggedInEmail = null;
+    updateLoginButton();
+    alert("You have logged out successfully!");
+  } else {
+    loginMessage.textContent = "";
+    openLogin();
+  }
+});
+
+loginClose.addEventListener("click", closeLogin);
+
+loginOverlay.addEventListener("click", (event) => {
+  if (event.target === loginOverlay) {
+    closeLogin();
+  }
+});
+
+loginForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const email = document.querySelector("#login-email").value.trim();
+  const password = document.querySelector("#login-password").value;
+
+  if (!email || password.length < 6) {
+    loginMessage.textContent = "Please enter valid details.";
+    return;
+  }
+
+  // Frontend demonstration only.
+  loggedInEmail = email;
+  localStorage.setItem("shopeasy-user", email);
+
+  updateLoginButton();
+
+  loginMessage.textContent =
+    "Login successful! Welcome to ShopEasy.";
+
+  loginForm.reset();
+
+  setTimeout(() => {
+    closeLogin();
+    loginMessage.textContent = "";
+  }, 1500);
+});
+
+updateLoginButton();
+```
