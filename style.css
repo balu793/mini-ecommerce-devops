@@ -1,73 +1,562 @@
-```javascript
-// ===== LOGIN FEATURE =====
+css
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
 
-const loginToggle = document.querySelector("#login-toggle");
-const loginOverlay = document.querySelector("#login-overlay");
-const loginClose = document.querySelector("#login-close");
-const loginForm = document.querySelector("#login-form");
-const loginMessage = document.querySelector("#login-message");
-
-let loggedInEmail = localStorage.getItem("shopeasy-user");
-
-function updateLoginButton() {
-  loginToggle.textContent = loggedInEmail ? "Logout" : "Login";
+:root {
+  --ink: #17211d;
+  --muted: #68746e;
+  --green: #245c46;
+  --green-dark: #194632;
+  --cream: #f6f7f2;
+  --line: #e5e9e2;
+  --white: #fff;
 }
 
-function openLogin() {
-  loginOverlay.classList.add("open");
+* {
+  box-sizing: border-box;
 }
 
-function closeLogin() {
-  loginOverlay.classList.remove("open");
+html {
+  scroll-behavior: smooth;
 }
 
-loginToggle.addEventListener("click", () => {
-  if (loggedInEmail) {
-    localStorage.removeItem("shopeasy-user");
-    loggedInEmail = null;
-    updateLoginButton();
-    alert("You have logged out successfully!");
-  } else {
-    loginMessage.textContent = "";
-    openLogin();
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--white);
+  font-family: "DM Sans", sans-serif;
+}
+
+button, a {
+  font: inherit;
+}
+
+/* HEADER */
+
+.site-header {
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  color: var(--ink);
+  font: 800 1.55rem "Manrope", sans-serif;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.brand span {
+  color: #71a786;
+}
+
+/* LOGIN AND CART BUTTONS */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-button {
+  padding: 11px 20px;
+  border: 1px solid #245c46;
+  border-radius: 999px;
+  background: white;
+  color: #245c46;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.login-button:hover {
+  background: #e8f0e9;
+}
+
+.cart-button {
+  border: 0;
+  background: var(--green);
+  color: white;
+  padding: 11px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.cart-count {
+  display: inline-grid;
+  place-items: center;
+  margin-left: 7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: white;
+  color: var(--green);
+  font-size: .8rem;
+}
+
+/* HERO SECTION */
+
+.hero {
+  padding: 90px 7% 100px;
+  background: var(--cream);
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  margin: 15px 0;
+  font: 800 clamp(3rem, 7vw, 5.8rem)/1.02 "Manrope", sans-serif;
+  letter-spacing: -4px;
+}
+
+.hero h1 span {
+  color: #6b9c7d;
+}
+
+.hero-copy {
+  max-width: 430px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.primary-link {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 13px 20px;
+  border-radius: 6px;
+  color: white;
+  background: var(--green);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.primary-link:hover,
+.checkout-button:hover {
+  background: var(--green-dark);
+}
+
+/* PRODUCTS */
+
+.products-section {
+  padding: 75px 7% 90px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.section-heading h2,
+.cart-heading h2 {
+  margin: 5px 0 0;
+  font: 800 2rem "Manrope", sans-serif;
+  letter-spacing: -1px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.product-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+
+.product-image {
+  display: grid;
+  place-items: center;
+  height: 205px;
+  background: var(--cream);
+  font-size: 5rem;
+}
+
+.product-info {
+  padding: 17px;
+}
+
+.product-info h3 {
+  margin: 0 0 7px;
+  font: 700 1rem "Manrope", sans-serif;
+}
+
+.product-description {
+  min-height: 40px;
+  margin: 0 0 15px;
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+.product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.price {
+  font-weight: 700;
+}
+
+.add-button {
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 12px;
+  background: #e8f0e9;
+  color: var(--green);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.add-button:hover {
+  background: #d9e8dc;
+}
+
+/* LOGIN POPUP */
+
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.65);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.login-overlay.open {
+  display: flex;
+}
+
+.login-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 35px;
+  background: white;
+  border-radius: 14px;
+}
+
+.login-modal h2 {
+  margin: 10px 0;
+  font-size: 26px;
+}
+
+.login-description {
+  color: #68746e;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.login-close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  border: none;
+  background: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+#login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#login-form label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+#login-form input {
+  padding: 13px;
+  border: 1px solid #dce3dc;
+  border-radius: 6px;
+  outline: none;
+}
+
+#login-form input:focus {
+  border-color: #245c46;
+}
+
+.login-submit {
+  margin-top: 10px;
+  padding: 13px;
+  border: none;
+  border-radius: 6px;
+  background: #245c46;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.login-submit:hover {
+  background: #194632;
+}
+
+.login-message {
+  color: #245c46;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.login-note {
+  color: #68746e;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 25px 7%;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  text-align: center;
+  font-size: .85rem;
+}
+
+/* SHOPPING CART */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  background: #10181380;
+  opacity: 0;
+  visibility: hidden;
+  transition: .25s;
+}
+
+.overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.cart-panel {
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  right: 0;
+  width: min(430px, 100%);
+  height: 100%;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  transform: translateX(105%);
+  transition: transform .25s;
+}
+
+.cart-panel.open {
+  transform: translateX(0);
+}
+
+.cart-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.icon-button {
+  border: 0;
+  background: transparent;
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 0;
+}
+
+.empty-cart {
+  color: var(--muted);
+  text-align: center;
+  padding: 50px 10px;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 54px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-item-emoji {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 8px;
+  background: var(--cream);
+  font-size: 1.8rem;
+}
+
+.cart-item h3 {
+  margin: 0 0 5px;
+  font-size: .9rem;
+}
+
+.cart-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 8px;
+}
+
+.quantity-controls button,
+.remove-button {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: white;
+  cursor: pointer;
+}
+
+.quantity-controls button {
+  width: 25px;
+  height: 25px;
+}
+
+.remove-button {
+  padding: 6px 8px;
+  color: #9c3d3d;
+  font-size: .75rem;
+}
+
+.cart-footer {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 17px;
+  font-size: 1.1rem;
+}
+
+.checkout-button {
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  padding: 14px;
+  background: var(--green);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.checkout-note {
+  color: var(--muted);
+  text-align: center;
+  font-size: .75rem;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-});
+}
 
-loginClose.addEventListener("click", closeLogin);
-
-loginOverlay.addEventListener("click", (event) => {
-  if (event.target === loginOverlay) {
-    closeLogin();
-  }
-});
-
-loginForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-
-  const email = document.querySelector("#login-email").value.trim();
-  const password = document.querySelector("#login-password").value;
-
-  if (!email || password.length < 6) {
-    loginMessage.textContent = "Please enter valid details.";
-    return;
+@media (max-width: 560px) {
+  .site-header {
+    height: 66px;
+    padding: 0 5%;
   }
 
-  // Demo only: no password is saved or verified.
-  loggedInEmail = email;
-  localStorage.setItem("shopeasy-user", email);
+  .hero {
+    padding: 65px 6% 75px;
+  }
 
-  updateLoginButton();
+  .hero h1 {
+    letter-spacing: -2px;
+  }
 
-  loginMessage.textContent =
-    "Login successful! Welcome to ShopEasy.";
+  .products-section {
+    padding: 55px 6%;
+  }
 
-  loginForm.reset();
+  .section-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 5px;
+  }
 
-  setTimeout(() => {
-    closeLogin();
-    loginMessage.textContent = "";
-  }, 1500);
-});
+  .product-grid {
+    gap: 12px;
+  }
 
-updateLoginButton();
-```
+  .product-image {
+    height: 145px;
+    font-size: 3.8rem;
+  }
+
+  .product-info {
+    padding: 12px;
+  }
+
+  .product-bottom {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .add-button {
+    width: 100%;
+  }
+
+  .cart-panel {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 450px) {
+  .header-actions {
+    gap: 6px;
+  }
+
+  .login-button,
+  .cart-button {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+
+  .login-modal {
+    padding: 25px;
+  }
+}
