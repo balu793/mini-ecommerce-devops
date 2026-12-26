@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,53 +9,181 @@
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
+
 <body>
+
+  <!-- HEADER -->
   <header class="site-header">
-    <a class="brand" href="#" aria-label="ShopEasy home">ShopEasy<span>.</span></a>
-    <button class="cart-button" id="cart-toggle" aria-label="Open shopping cart">
-      Cart <span id="cart-count" class="cart-count">0</span>
-    </button>
+
+    <a class="brand" href="#" aria-label="ShopEasy home">
+      ShopEasy<span>.</span>
+    </a>
+
+    <!-- LOGIN AND CART BUTTONS -->
+    <div class="header-actions">
+
+      <button class="login-button" id="login-toggle">
+        Login
+      </button>
+
+      <button class="cart-button" id="cart-toggle" aria-label="Open shopping cart">
+        Cart <span id="cart-count" class="cart-count">0</span>
+      </button>
+
+    </div>
+
   </header>
 
+  <!-- MAIN CONTENT -->
   <main>
+
+    <!-- HERO SECTION -->
     <section class="hero">
+
       <p class="eyebrow">A LITTLE STORE FOR BIG IDEAS</p>
-      <h1>Find something<br><span>you’ll love.</span></h1>
-      <p class="hero-copy">A simple shopping experience, built as a beginner web development project.</p>
-      <a class="primary-link" href="#products">Explore products</a>
+
+      <h1>
+        Find something<br>
+        <span>you’ll love.</span>
+      </h1>
+
+      <p class="hero-copy">
+        A simple shopping experience, built as a beginner web development project.
+      </p>
+
+      <a class="primary-link" href="#products">
+        Explore products
+      </a>
+
     </section>
 
+    <!-- PRODUCTS SECTION -->
     <section class="products-section" id="products">
+
       <div class="section-heading">
+
         <div>
           <p class="eyebrow">OUR COLLECTION</p>
           <h2>Popular products</h2>
         </div>
+
         <p class="muted">Demo products · Sample prices</p>
+
       </div>
+
       <div class="product-grid" id="product-grid" aria-live="polite"></div>
+
     </section>
+
   </main>
 
+  <!-- LOGIN MODAL -->
+  <div class="login-overlay" id="login-overlay">
+
+    <div class="login-modal">
+
+      <button class="login-close" id="login-close" aria-label="Close login">
+        &times;
+      </button>
+
+      <p class="eyebrow">WELCOME BACK</p>
+
+      <h2>Login to ShopEasy</h2>
+
+      <p class="login-description">
+        Enter your details to access your demo account.
+      </p>
+
+      <form id="login-form">
+
+        <label for="login-email">
+          Email Address
+        </label>
+
+        <input
+          type="email"
+          id="login-email"
+          placeholder="Enter your email"
+          required
+        >
+
+        <label for="login-password">
+          Password
+        </label>
+
+        <input
+          type="password"
+          id="login-password"
+          placeholder="Enter your password"
+          required
+          minlength="6"
+        >
+
+        <button type="submit" class="login-submit">
+          Login
+        </button>
+
+      </form>
+
+      <p id="login-message" class="login-message" aria-live="polite"></p>
+
+      <p class="login-note">
+        Demo login only. No real account is created.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- SHOPPING CART OVERLAY -->
   <div class="overlay" id="overlay"></div>
+
+  <!-- SHOPPING CART PANEL -->
   <aside class="cart-panel" id="cart-panel" aria-label="Shopping cart" aria-hidden="true">
+
     <div class="cart-heading">
+
       <div>
         <p class="eyebrow">YOUR BAG</p>
         <h2>Shopping cart</h2>
       </div>
-      <button class="icon-button" id="cart-close" aria-label="Close cart">×</button>
+
+      <button class="icon-button" id="cart-close" aria-label="Close cart">
+        ×
+      </button>
+
     </div>
+
     <div id="cart-items" class="cart-items"></div>
+
     <div class="cart-footer">
-      <div class="total-row"><span>Total</span><strong id="cart-total">₹0</strong></div>
-      <button class="checkout-button" id="checkout-button">Demo checkout</button>
-      <p class="checkout-note">Demo only — no payment will be taken.</p>
+
+      <div class="total-row">
+        <span>Total</span>
+        <strong id="cart-total">₹0</strong>
+      </div>
+
+      <button class="checkout-button" id="checkout-button">
+        Demo checkout
+      </button>
+
+      <p class="checkout-note">
+        Demo only — no payment will be taken.
+      </p>
+
     </div>
+
   </aside>
 
+  <!-- FOOTER -->
   <footer>
-    <p>© <span id="year"></span> ShopEasy. Built for learning.</p>
+
+    <p>
+      © <span id="year"></span> ShopEasy. Built for learning.
+    </p>
+
   </footer>
+
 </body>
 </html>
+```
