@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A beginner-friendly mini e-commerce demo store.">
+  <title>ShopEasy | Mini Store</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="ShopEasy home">ShopEasy<span>.</span></a>
+    <button class="cart-button" id="cart-toggle" aria-label="Open shopping cart">
+      Cart <span id="cart-count" class="cart-count">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">A LITTLE STORE FOR BIG IDEAS</p>
+      <h1>Find something<br><span>you’ll love.</span></h1>
+      <p class="hero-copy">A simple shopping experience, built as a beginner web development project.</p>
+      <a class="primary-link" href="#products">Explore products</a>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">OUR COLLECTION</p>
+          <h2>Popular products</h2>
+        </div>
+        <p class="muted">Demo products · Sample prices</p>
+      </div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-panel" id="cart-panel" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-heading">
+      <div>
+        <p class="eyebrow">YOUR BAG</p>
+        <h2>Shopping cart</h2>
+      </div>
+      <button class="icon-button" id="cart-close" aria-label="Close cart">×</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="total-row"><span>Total</span><strong id="cart-total">₹0</strong></div>
+      <button class="checkout-button" id="checkout-button">Demo checkout</button>
+      <p class="checkout-note">Demo only — no payment will be taken.</p>
+    </div>
+  </aside>
+
+  <footer>
+    <p>© <span id="year"></span> ShopEasy. Built for learning.</p>
+  </footer>
+</body>
+</html>
